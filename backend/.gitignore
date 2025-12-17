@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# Credentials
+src/config/credentials/
+**/serviceAccountKey.json
+
+# Logs
+*.log
