@@ -73,7 +73,7 @@ export function ProfilePage({ onLogout, currentUser}) {
 
   return (
     <div className="min-h-screen bg-[#0a0a0f]">
-      <Navbar onLogout={onLogout} />
+      <Navbar onLogout={onLogout} currentUser={currentUser}/>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#b537f2]/20 shadow-2xl">
