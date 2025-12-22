@@ -18,7 +18,7 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is logged in (has token)
+  // check if user is loged in
     const token = localStorage.getItem('token');
     const user = localStorage.getItem('currentUser');
     
@@ -59,11 +59,8 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Public Routes */}
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        
-        {/* Auth Routes */}
         <Route 
           path="/login" 
           element={isAuthenticated ? <Navigate to="/games" /> : <LoginPage onLogin={handleLogin} />} 
@@ -72,8 +69,6 @@ function App() {
           path="/register" 
           element={isAuthenticated ? <Navigate to="/games" /> : <RegisterPage />} 
         />
-        
-        {/* Protected Routes */}
         <Route 
           path="/games" 
           element={isAuthenticated ? <GamesPage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
@@ -103,7 +98,6 @@ function App() {
           element={isAuthenticated ? <PublicProfilePage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
         />
       </Routes>
-      
     </Router>
   );
 }

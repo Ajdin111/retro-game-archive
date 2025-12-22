@@ -25,7 +25,7 @@ export function LoginPage({ onLogin }) {
 
     try {
       const data = await authAPI.login(email, password);
-      
+
       localStorage.setItem('token', data.token);
       localStorage.setItem('currentUser', JSON.stringify(data.user));
       
@@ -44,7 +44,7 @@ export function LoginPage({ onLogin }) {
       <PublicNavbar />
       
       <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 relative overflow-hidden">
-        {/* Static Background */}
+        
         <div className="absolute inset-0 retro-grid opacity-10" />
         
         <motion.div
