@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Gamepad2, Heart, User, LogOut, Shield } from 'lucide-react';
+import { Gamepad2, Heart, User, LogOut, Shield, Users } from 'lucide-react';
 
 function Navbar({ onLogout, currentUser }) {
   const location = useLocation();
@@ -31,6 +31,20 @@ function Navbar({ onLogout, currentUser }) {
               <span className="text-xl">🎮</span>
               <span className="hidden sm:inline">Games</span>
             </Link>
+
+            <Link
+              to="/community"
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
+                isActive('/community')
+                  ? 'bg-[#00f0ff]/20 text-[#00f0ff] neon-glow-cyan'
+                  : 'text-gray-300 hover:text-[#00f0ff] hover:bg-[#00f0ff]/10'
+              }`}
+            >
+              <Users className="w-4 h-4" />
+              <span className="hidden sm:inline">Community</span>
+            </Link>
+
+            
 
             <Link
               to="/favorites"

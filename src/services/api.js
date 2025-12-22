@@ -106,6 +106,24 @@ export const usersAPI = {
   makeAdmin: async (uid) => {
     const response = await api.put(`/users/${uid}/make-admin`);
     return response.data;
+  },
+
+  // NEW: Get public user profile
+  getUserById: async (uid) => {
+    const response = await api.get(`/users/${uid}`);
+    return response.data;
+  },
+
+  // NEW: Get user's favorites
+  getUserFavorites: async (uid) => {
+    const response = await api.get(`/users/${uid}/favorites`);
+    return response.data;
+  },
+
+  // NEW: Get leaderboard
+  getLeaderboard: async () => {
+    const response = await api.get('/users/public/leaderboard');
+    return response.data;
   }
 };
 

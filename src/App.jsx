@@ -9,6 +9,8 @@ import { GameDetailsPage } from './pages/GameDetailsPage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
+import { PublicProfilePage } from './pages/PublicProfilePage';
+import { CommunityPage } from './pages/CommunityPage';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -92,7 +94,16 @@ function App() {
           path="/admin" 
           element={isAuthenticated ? <AdminPage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
         />
+        <Route 
+          path="/community" 
+          element={isAuthenticated ? <CommunityPage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
+        />
+        <Route 
+          path="/user/:userId" 
+          element={isAuthenticated ? <PublicProfilePage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
+        />
       </Routes>
+      
     </Router>
   );
 }
