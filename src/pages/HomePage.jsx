@@ -54,14 +54,14 @@ function HomePage() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/about">
-              <button className="group px-8 py-4 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-2xl hover:shadow-2xl hover:shadow-[#b537f2]/50 transition-all duration-300 flex items-center gap-3 min-w-[200px] justify-center">
+              <button className="group px-8 py-4 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-2xl hover:shadow-2xl hover:shadow-[#b537f2]/50 transition-all duration-300 flex items-center gap-3 min-w-[200px] justify-cente cursor-pointer">
                 <span>Explore Games</span>
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </button>
             </Link>
 
             <Link to="/register">
-              <button className="px-8 py-4 bg-[#1a1a2e] border-2 border-[#00f0ff] rounded-2xl text-[#00f0ff] hover:bg-[#00f0ff]/10 hover:shadow-xl hover:shadow-[#00f0ff]/30 transition-all duration-300 min-w-[200px]">
+              <button className="px-8 py-4 bg-[#1a1a2e] border-2 border-[#00f0ff] rounded-2xl text-[#00f0ff] hover:bg-[#00f0ff]/10 hover:shadow-xl hover:shadow-[#00f0ff]/30 transition-all duration-300 min-w-[200px] cursor-pointer">
                 Sign Up Free
               </button>
             </Link>
@@ -128,7 +128,7 @@ function HomePage() {
               the classics that made gaming what it is today.
             </p>
             <Link to="/about">
-              <button className="px-10 py-4 bg-gradient-to-r from-[#39ff14] to-[#00f0ff] rounded-2xl text-[#0a0a0f] hover:shadow-2xl hover:shadow-[#39ff14]/50 transition-all duration-300 font-semibold">
+              <button className="px-10 py-4 bg-gradient-to-r from-[#39ff14] to-[#00f0ff] rounded-2xl text-[#0a0a0f] hover:shadow-2xl hover:shadow-[#39ff14]/50 transition-all duration-300 font-semibold cursor-pointer">
                 Learn More
               </button>
             </Link>

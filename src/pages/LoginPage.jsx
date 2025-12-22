@@ -111,7 +111,7 @@ export function LoginPage({ onLogin }) {
                 whileTap={{ scale: loading ? 1 : 0.98 }}
                 className="w-full py-3 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-xl
                          hover:shadow-lg hover:shadow-[#b537f2]/50 transition-all duration-300
-                         transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                         transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {loading ? 'Logging in...' : 'Enter Archive'}
               </motion.button>

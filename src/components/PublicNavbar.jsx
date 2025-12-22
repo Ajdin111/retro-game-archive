@@ -46,7 +46,7 @@ function PublicNavbar() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-4 py-2 rounded-xl bg-[#1a1a2e] border border-[#00f0ff]/30 text-[#00f0ff] hover:bg-[#00f0ff]/10 hover:border-[#00f0ff] transition-all duration-300"
+                className="px-4 py-2 rounded-xl bg-[#1a1a2e] border border-[#00f0ff]/30 text-[#00f0ff] hover:bg-[#00f0ff]/10 hover:border-[#00f0ff] transition-all duration-300 cursor-pointer"
               >
                 Login
               </motion.button>
@@ -56,7 +56,7 @@ function PublicNavbar() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#b537f2] to-[#ff10f0] hover:shadow-lg hover:shadow-[#b537f2]/50 transition-all duration-300"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#b537f2] to-[#ff10f0] hover:shadow-lg hover:shadow-[#b537f2]/50 transition-all duration-300 cursor-pointer"
               >
                 Sign Up
               </motion.button>

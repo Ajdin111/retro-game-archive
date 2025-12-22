@@ -223,7 +223,7 @@ function AboutPage() {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="group px-10 py-4 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-2xl hover:shadow-2xl hover:shadow-[#b537f2]/50 transition-all duration-300 flex items-center gap-3 min-w-[200px] justify-center"
+                      className="group px-10 py-4 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-2xl hover:shadow-2xl hover:shadow-[#b537f2]/50 transition-all duration-300 flex items-center gap-3 min-w-[200px] justify-center cursor-pointer"
                     >
                       <span>Sign Up Now</span>
                       <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -234,7 +234,7 @@ function AboutPage() {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="px-10 py-4 bg-[#0a0a0f] border-2 border-[#00f0ff] rounded-2xl text-[#00f0ff] hover:bg-[#00f0ff]/10 hover:shadow-xl hover:shadow-[#00f0ff]/30 transition-all duration-300 min-w-[200px]"
+                      className="px-10 py-4 bg-[#0a0a0f] border-2 border-[#00f0ff] rounded-2xl text-[#00f0ff] hover:bg-[#00f0ff]/10 hover:shadow-xl hover:shadow-[#00f0ff]/30 transition-all duration-300 min-w-[200px] cursor-pointer"
                     >
                       I Have an Account
                     </motion.button>
