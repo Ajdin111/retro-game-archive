@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { gamesAPI } from '../services/api';
+import { gamesAPI, ratingsAPI } from '../services/api';
 import Navbar from '../components/Navbar';
 import GameCard from '../components/GameCard';
 
@@ -8,17 +8,38 @@ export function GamesPage({ onLogout, currentUser }) {
   const [filteredGames, setFilteredGames] = useState([]);
   const [loading, setLoading] = useState(true);
   
-  
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [sortBy, setSortBy] = useState('name-asc');
 
-  
   useEffect(() => {
-    const fetchGames = async () => {
+    const fetchGamesWithRatings = async () => {
       try {
-        const data = await gamesAPI.getAll();
-        setGames(data);
+        // Fetch all games
+        const gamesData = await gamesAPI.getAll();
+        
+        // Fetch ratings for each game
+        const gamesWithRatings = await Promise.all(
+          gamesData.map(async (game) => {
+            try {
+              const ratingsData = await ratingsAPI.getGameRatings(game.id);
+              return {
+                ...game,
+                averageRating: ratingsData.averageRating || 0,
+                totalRatings: ratingsData.totalRatings || 0
+              };
+            } catch (error) {
+              console.error(`Error fetching ratings for game ${game.id}:`, error);
+              return {
+                ...game,
+                averageRating: 0,
+                totalRatings: 0
+              };
+            }
+          })
+        );
+        
+        setGames(gamesWithRatings);
         setLoading(false);
       } catch (error) {
         console.error('Error fetching games:', error);
@@ -26,7 +47,7 @@ export function GamesPage({ onLogout, currentUser }) {
       }
     };
 
-    fetchGames();
+    fetchGamesWithRatings();
   }, []);
 
   // Apply filters, search, and sorting
@@ -58,6 +79,15 @@ export function GamesPage({ onLogout, currentUser }) {
           return a.year - b.year;
         case 'genre-asc':
           return a.genre.localeCompare(b.genre);
+        case 'rating-desc':
+          // Highest rating first
+          return (b.averageRating || 0) - (a.averageRating || 0);
+        case 'rating-asc':
+          // Lowest rating first (but 0 ratings go to end)
+          if (a.totalRatings === 0 && b.totalRatings === 0) return 0;
+          if (a.totalRatings === 0) return 1;
+          if (b.totalRatings === 0) return -1;
+          return (a.averageRating || 0) - (b.averageRating || 0);
         default:
           return 0;
       }
@@ -66,17 +96,15 @@ export function GamesPage({ onLogout, currentUser }) {
     setFilteredGames(result);
   }, [games, searchTerm, selectedGenre, sortBy]);
 
-  // Get unique genres from games
+  // Rest of your component code stays the same...
   const genres = ['all', ...new Set(games.map(game => game.genre))].sort();
 
-  // Clear all filters
   const clearFilters = () => {
     setSearchTerm('');
     setSelectedGenre('all');
     setSortBy('name-asc');
   };
 
-  // Check if any filters are active
   const hasActiveFilters = searchTerm !== '' || selectedGenre !== 'all' || sortBy !== 'name-asc';
 
   return (
@@ -163,6 +191,8 @@ export function GamesPage({ onLogout, currentUser }) {
                 <option value="year-desc">Year (Newest First)</option>
                 <option value="year-asc">Year (Oldest First)</option>
                 <option value="genre-asc">Genre (A-Z)</option>
+                <option value="rating-desc">⭐ Rating (Highest First)</option>
+                <option value="rating-asc">⭐ Rating (Lowest First)</option>
               </select>
             </div>
 
@@ -174,7 +204,7 @@ export function GamesPage({ onLogout, currentUser }) {
                 disabled={!hasActiveFilters}
                 className={`w-full px-6 py-3 rounded-xl border-2 transition-all duration-300 flex items-center justify-center gap-2 ${
                   hasActiveFilters
-                    ? 'bg-[#ff10f0]/10 border-[#ff10f0] text-[#ff10f0] hover:bg-[#ff10f0]/20'
+                    ? 'bg-[#ff10f0]/10 border-[#ff10f0] text-[#ff10f0] hover:bg-[#ff10f0]/20 cursor-pointer'
                     : 'bg-[#0a0a0f] border-gray-700 text-gray-600 cursor-not-allowed'
                 }`}
               >
@@ -217,21 +247,18 @@ export function GamesPage({ onLogout, currentUser }) {
           </div>
         ) : filteredGames.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredGames.map((game) => (
+            {filteredGames.map(game => (
               <GameCard key={game.id} game={game} />
             ))}
           </div>
         ) : (
-          /* No Results State */
-          <div className="flex flex-col items-center justify-center py-20">
-            <div className="text-9xl mb-4">🔍</div>
-            <h3 className="text-2xl text-gray-300 mb-2">No Games Found</h3>
-            <p className="text-gray-500 mb-6 text-center max-w-md">
-              No games match your current filters. Try adjusting your search or filters.
-            </p>
+          <div className="text-center py-20">
+            <div className="text-6xl mb-4 opacity-50">🎮</div>
+            <p className="text-gray-400 text-lg">No games found</p>
+            <p className="text-gray-500 text-sm mt-2">Try adjusting your search or filters</p>
             <button
               onClick={clearFilters}
-              className="px-6 py-3 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-xl hover:shadow-lg hover:shadow-[#b537f2]/50 transition-all duration-300"
+              className="mt-6 px-6 py-3 bg-gradient-to-r from-[#b537f2] to-[#ff10f0] rounded-xl hover:shadow-lg hover:shadow-[#b537f2]/50 transition-all duration-300"
             >
               Clear All Filters
             </button>

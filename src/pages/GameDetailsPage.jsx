@@ -79,18 +79,28 @@ export function GameDetailsPage({ onLogout, currentUser }) {
   const handleRating = async (rating) => {
     setRatingLoading(true);
     try {
-      await ratingsAPI.rateGame(game.id, rating);
-      setUserRating(rating);
+      if (rating === 0) {
+        // Remove rating
+        await ratingsAPI.deleteRating(id);
+        setUserRating(0);
+      } else {
+        // Add/update rating
+        await ratingsAPI.rateGame(id, rating);
+        setUserRating(rating);
+      }
       
-      const ratingsData = await ratingsAPI.getGameRatings(game.id);
+      // Refresh ratings to update average
+      const ratingsData = await ratingsAPI.getGameRatings(id);
       setRatings(ratingsData);
     } catch (error) {
       console.error('Error rating game:', error);
-      alert('Failed to rate game');
     } finally {
       setRatingLoading(false);
     }
   };
+  
+  // ADD THIS NEW FUNCTION
+
 
   if (loading) {
     return (
@@ -180,18 +190,25 @@ export function GameDetailsPage({ onLogout, currentUser }) {
                 )}
                 
                 <div>
-                  <p className="text-gray-400 mb-2 text-sm">
-                    {userRating > 0 ? 'Your rating:' : 'Rate this game:'}
-                  </p>
+  <div className="flex items-center justify-between mb-2">
+    <p className="text-gray-400 text-sm">
+      {userRating > 0 ? 'Your rating:' : 'Rate this game:'}
+    </p>
+                  </div>
+                  
                   <StarRating 
                     rating={userRating} 
                     onRate={handleRating}
                     size="large"
                   />
+                  
                   {ratingLoading && (
-                    <p className="text-gray-500 text-sm mt-2">Saving rating...</p>
+                    <p className="text-gray-500 text-sm mt-2">
+                      {userRating > 0 ? 'Removing rating...' : 'Saving rating...'}
+                    </p>
                   )}
-                  {userRating > 0 && (
+                  
+                  {userRating > 0 && !ratingLoading && (
                     <p className="text-[#39ff14] text-sm mt-2">
                       ✓ You rated this game {userRating} star{userRating !== 1 ? 's' : ''}
                     </p>

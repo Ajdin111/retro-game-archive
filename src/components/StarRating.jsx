@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function StarRating({ rating, onRate, readonly = false, size = 'medium' }) {
+function StarRating({ rating = 0, onRate, readonly = false, size = 'medium' }) {
   const [hoverRating, setHoverRating] = useState(0);
 
   const sizeClasses = {
@@ -9,25 +9,25 @@ function StarRating({ rating, onRate, readonly = false, size = 'medium' }) {
     large: 'text-4xl'
   };
 
-  const stars = [1, 2, 3, 4, 5];
-
-  const handleClick = (value) => {
+  const handleClick = (star) => {
     if (!readonly && onRate) {
-      onRate(value);
+      // If clicking the same star that's already rated, remove the rating
+      if (star === rating) {
+        onRate(0); // Pass 0 to indicate removal
+      } else {
+        onRate(star);
+      }
     }
   };
 
-  const getStarColor = (starValue) => {
+  const getStarColor = (star) => {
     const activeRating = hoverRating || rating;
-    if (starValue <= activeRating) {
-      return 'text-[#ffd700]';
-    }
-    return 'text-gray-600';
+    return star <= activeRating ? 'text-[#ffd700]' : 'text-gray-600';
   };
 
   return (
-    <div className="flex items-center gap-1">
-      {stars.map((star) => (
+    <div className="flex gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}
           type="button"
