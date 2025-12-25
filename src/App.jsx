@@ -11,6 +11,7 @@ import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
 import { CommunityPage } from './pages/CommunityPage';
+import { NotFoundPage } from './pages/NotFoundPage'; // ADD THIS
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -18,7 +19,6 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-  // check if user is loged in
     const token = localStorage.getItem('token');
     const user = localStorage.getItem('currentUser');
     
@@ -97,6 +97,9 @@ function App() {
           path="/user/:userId" 
           element={isAuthenticated ? <PublicProfilePage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
         />
+        
+        {/* ADD THIS CATCH-ALL ROUTE AT THE VERY END */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );
