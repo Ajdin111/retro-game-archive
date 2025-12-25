@@ -150,4 +150,25 @@ export const ratingsAPI = {
   }
 };
 
+
+export const commentsAPI = {
+  // Get all comments for a game
+  getGameComments: async (gameId) => {
+    const response = await api.get(`/comments/game/${gameId}`);
+    return response.data;
+  },
+
+  // Add a comment to a game
+  addComment: async (gameId, text) => {
+    const response = await api.post(`/comments/game/${gameId}`, { text });
+    return response.data;
+  },
+
+  // Delete a comment
+  deleteComment: async (commentId) => {
+    const response = await api.delete(`/comments/${commentId}`);
+    return response.data;
+  }
+};
+
 export default api;

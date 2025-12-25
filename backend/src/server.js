@@ -16,6 +16,7 @@ const gamesRoutes = require('./routes/games');
 const favoritesRoutes = require('./routes/favorites');
 const usersRoutes = require('./routes/users');
 const ratingsRoutes = require('./routes/ratings');
+const commentsRoutes = require('./routes/comments'); // NEW
 
 // Use routes
 app.use('/api/auth', authRoutes);
@@ -23,6 +24,7 @@ app.use('/api/games', gamesRoutes);
 app.use('/api/favorites', favoritesRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/ratings', ratingsRoutes);
+app.use('/api/comments', commentsRoutes); // NEW
 
 app.get('/', (req, res) => {
   res.json({ 
@@ -33,7 +35,8 @@ app.get('/', (req, res) => {
       games: '/api/games',
       favorites: '/api/favorites',
       users: '/api/users',
-      ratings: '/api/ratings'
+      ratings: '/api/ratings',
+      comments: '/api/comments' // NEW
     }
   });
 });
@@ -75,5 +78,8 @@ app.listen(PORT, () => {
   console.log(`   - GET    /api/ratings/game/:gameId`);
   console.log(`   - GET    /api/ratings/game/:gameId/user`);
   console.log(`   - POST   /api/ratings/game/:gameId`);
-  console.log(`   - DELETE /api/ratings/game/:gameId\n`);
+  console.log(`   - DELETE /api/ratings/game/:gameId`);
+  console.log(`   - GET    /api/comments/game/:gameId`); // NEW
+  console.log(`   - POST   /api/comments/game/:gameId`); // NEW
+  console.log(`   - DELETE /api/comments/:commentId\n`); // NEW
 });
