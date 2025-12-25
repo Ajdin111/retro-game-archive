@@ -51,7 +51,7 @@ export function RegisterPage() {
       <PublicNavbar />
       
       <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 relative overflow-hidden">
-        {/* Static Background */}
+       
         <div className="absolute inset-0 retro-grid opacity-10" />
         
         <motion.div

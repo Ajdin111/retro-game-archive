@@ -8,12 +8,12 @@ export function GamesPage({ onLogout, currentUser }) {
   const [filteredGames, setFilteredGames] = useState([]);
   const [loading, setLoading] = useState(true);
   
-  // Filter & Search States
+  
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [sortBy, setSortBy] = useState('name-asc');
 
-  // Fetch games from API
+  
   useEffect(() => {
     const fetchGames = async () => {
       try {

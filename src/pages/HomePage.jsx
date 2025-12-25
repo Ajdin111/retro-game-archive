@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import PublicNavbar from '../components/PublicNavbar';
 import { uploadGames } from '../config/uploadGames';
 
-// Add this button temporarily in the hero section:
 
 
 function HomePage() {
@@ -12,7 +11,7 @@ function HomePage() {
       <PublicNavbar />
       
       
-      {/* Hero Section */}
+      
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Static Background - No Animation */}
         <div className="absolute inset-0">

@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// ============ Authentication ============
+
 export const authAPI = {
   register: async (username, email, password) => {
     const response = await api.post('/auth/register', { username, email, password });
@@ -108,13 +108,13 @@ export const usersAPI = {
     return response.data;
   },
 
-  // NEW: Get public user profile
+
   getUserById: async (uid) => {
     const response = await api.get(`/users/${uid}`);
     return response.data;
   },
 
-  // NEW: Get user's favorites
+
   getUserFavorites: async (uid) => {
     const response = await api.get(`/users/${uid}/favorites`);
     return response.data;

@@ -5,8 +5,7 @@ const jwt = require('jsonwebtoken');
 const { db, auth } = require('../config/firebase');
 const { verifyToken } = require('../middleware/auth');
 
-// Register new user
-// Register
+
 router.post('/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
@@ -94,12 +93,7 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    // IMPORTANT: Verify password with Firebase Auth
-    // We need to use Firebase Admin SDK to verify the password
-    // Since Firebase Admin SDK doesn't have a direct password verification method,
-    // we need to check against stored user data
-    
-    // Get user document from Firestore
+
     const userDoc = await db.collection('users').doc(userRecord.uid).get();
     
     if (!userDoc.exists) {
