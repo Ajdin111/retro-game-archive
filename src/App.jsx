@@ -11,7 +11,7 @@ import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
 import { CommunityPage } from './pages/CommunityPage';
-import { NotFoundPage } from './pages/NotFoundPage'; // ADD THIS
+import { NotFoundPage } from './pages/NotFoundPage';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -39,8 +39,11 @@ function App() {
   };
 
   const handleLogout = () => {
+    // Clear localStorage
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
+    
+    // Reset state immediately
     setIsAuthenticated(false);
     setCurrentUser(null);
   };
@@ -98,7 +101,6 @@ function App() {
           element={isAuthenticated ? <PublicProfilePage onLogout={handleLogout} currentUser={currentUser} /> : <Navigate to="/login" />} 
         />
         
-        {/* ADD THIS CATCH-ALL ROUTE AT THE VERY END */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>

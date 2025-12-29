@@ -47,6 +47,54 @@ router.put('/profile', verifyToken, async (req, res) => {
   }
 });
 
+// Delete user account
+router.delete('/account', verifyToken, async (req, res) => {
+  try {
+    const userId = req.user.uid;
+    
+    // Delete user's data from all collections
+    const batch = db.batch();
+    
+    // 1. Delete user document
+    const userRef = db.collection('users').doc(userId);
+    batch.delete(userRef);
+    
+    // 2. Delete user's favorites
+    const favoritesRef = db.collection('favorites').doc(userId);
+    batch.delete(favoritesRef);
+    
+    // 3. Delete user's ratings
+    const ratingsSnapshot = await db.collection('ratings')
+      .where('userId', '==', userId)
+      .get();
+    ratingsSnapshot.forEach(doc => {
+      batch.delete(doc.ref);
+    });
+    
+    // 4. Delete user's comments
+    const commentsSnapshot = await db.collection('comments')
+      .where('userId', '==', userId)
+      .get();
+    commentsSnapshot.forEach(doc => {
+      batch.delete(doc.ref);
+    });
+    
+    // Commit all deletions
+    await batch.commit();
+    
+    // 5. Delete user from Firebase Auth
+    await auth.deleteUser(userId);
+    
+    res.json({ 
+      message: 'Account deleted successfully',
+      success: true 
+    });
+  } catch (error) {
+    console.error('Delete account error:', error);
+    res.status(500).json({ error: 'Failed to delete account' });
+  }
+});
+
 // Get all users (admin only)
 router.get('/', verifyToken, verifyAdmin, async (req, res) => {
   try {
@@ -93,27 +141,20 @@ router.get('/:uid', async (req, res) => {
     
     // Get user's favorites count
     const favoritesDoc = await db.collection('favorites').doc(uid).get();
-    const favoritesCount = favoritesDoc.exists ? (favoritesDoc.data().gameIds || []).length : 0;
+    const favoritesCount = favoritesDoc.exists ? 
+      (favoritesDoc.data().gameIds || []).length : 0;
     
-    // Get user's ratings count
-    const ratingsSnapshot = await db
-      .collection('ratings')
-      .where('userId', '==', uid)
-      .get();
-    const ratingsCount = ratingsSnapshot.size;
-    
-    // Return public profile data (no sensitive info)
+    // Return public profile info
     res.json({
       uid: userData.uid,
       username: userData.username,
+      role: userData.role,
       createdAt: userData.createdAt,
-      favoritesCount,
-      ratingsCount,
-      role: userData.role
+      favoritesCount
     });
   } catch (error) {
-    console.error('Get user by ID error:', error);
-    res.status(500).json({ error: 'Failed to get user profile' });
+    console.error('Get public profile error:', error);
+    res.status(500).json({ error: 'Failed to fetch user profile' });
   }
 });
 
@@ -122,63 +163,55 @@ router.get('/:uid/favorites', async (req, res) => {
   try {
     const { uid } = req.params;
     
-    // Get user's favorites
     const favoritesDoc = await db.collection('favorites').doc(uid).get();
     
     if (!favoritesDoc.exists) {
       return res.json({ gameIds: [] });
     }
     
-    const gameIds = favoritesDoc.data().gameIds || [];
-    res.json({ gameIds });
+    res.json(favoritesDoc.data());
   } catch (error) {
     console.error('Get user favorites error:', error);
-    res.status(500).json({ error: 'Failed to get user favorites' });
+    res.status(500).json({ error: 'Failed to fetch favorites' });
   }
 });
 
-// Get top users (leaderboard)
+// Get public leaderboard
 router.get('/public/leaderboard', async (req, res) => {
   try {
-    // Get all users
     const usersSnapshot = await db.collection('users').get();
-    
-    // Get stats for each user
-    const usersWithStats = await Promise.all(
-      usersSnapshot.docs.map(async (userDoc) => {
-        const userData = userDoc.data();
-        
-        // Get favorites count
-        const favoritesDoc = await db.collection('favorites').doc(userData.uid).get();
-        const favoritesCount = favoritesDoc.exists ? (favoritesDoc.data().gameIds || []).length : 0;
-        
-        // Get ratings count
-        const ratingsSnapshot = await db
-          .collection('ratings')
-          .where('userId', '==', userData.uid)
-          .get();
-        const ratingsCount = ratingsSnapshot.size;
-        
-        return {
-          uid: userData.uid,
-          username: userData.username,
-          createdAt: userData.createdAt,
-          favoritesCount,
-          ratingsCount,
-          totalActivity: favoritesCount + ratingsCount
-        };
-      })
-    );
+    const leaderboard = [];
+
+    for (const userDoc of usersSnapshot.docs) {
+      const userData = userDoc.data();
+      
+      // Get favorites count
+      const favDoc = await db.collection('favorites').doc(userDoc.id).get();
+      const favoritesCount = favDoc.exists ? (favDoc.data().gameIds || []).length : 0;
+      
+      // Get ratings count
+      const ratingsSnapshot = await db.collection('ratings')
+        .where('userId', '==', userDoc.id)
+        .get();
+      const ratingsCount = ratingsSnapshot.size;
+      
+      leaderboard.push({
+        uid: userData.uid,
+        username: userData.username,
+        role: userData.role,
+        favoritesCount,
+        ratingsCount,
+        totalActivity: favoritesCount + ratingsCount
+      });
+    }
     
     // Sort by total activity
-    const leaderboard = usersWithStats
-      .sort((a, b) => b.totalActivity - a.totalActivity)
-      .slice(0, 10); // Top 10 users
+    leaderboard.sort((a, b) => b.totalActivity - a.totalActivity);
     
-    res.json({ leaderboard });
+    res.json(leaderboard);
   } catch (error) {
     console.error('Get leaderboard error:', error);
-    res.status(500).json({ error: 'Failed to get leaderboard' });
+    res.status(500).json({ error: 'Failed to fetch leaderboard' });
   }
 });
 

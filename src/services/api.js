@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-
+// ============ Authentication ============
 export const authAPI = {
   register: async (username, email, password) => {
     const response = await api.post('/auth/register', { username, email, password });
@@ -98,6 +98,11 @@ export const usersAPI = {
     return response.data;
   },
 
+  deleteAccount: async () => {
+    const response = await api.delete('/users/account');
+    return response.data;
+  },
+
   getAllUsers: async () => {
     const response = await api.get('/users');
     return response.data;
@@ -108,19 +113,16 @@ export const usersAPI = {
     return response.data;
   },
 
-
   getUserById: async (uid) => {
     const response = await api.get(`/users/${uid}`);
     return response.data;
   },
-
 
   getUserFavorites: async (uid) => {
     const response = await api.get(`/users/${uid}/favorites`);
     return response.data;
   },
 
-  // NEW: Get leaderboard
   getLeaderboard: async () => {
     const response = await api.get('/users/public/leaderboard');
     return response.data;
@@ -150,21 +152,18 @@ export const ratingsAPI = {
   }
 };
 
-
+// ============ Comments ============
 export const commentsAPI = {
-  // Get all comments for a game
   getGameComments: async (gameId) => {
     const response = await api.get(`/comments/game/${gameId}`);
     return response.data;
   },
 
-  // Add a comment to a game
   addComment: async (gameId, text) => {
     const response = await api.post(`/comments/game/${gameId}`, { text });
     return response.data;
   },
 
-  // Delete a comment
   deleteComment: async (commentId) => {
     const response = await api.delete(`/comments/${commentId}`);
     return response.data;
