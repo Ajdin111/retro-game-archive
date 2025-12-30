@@ -10,7 +10,6 @@ export function FavoritesPage({ onLogout, currentUser }) {
   useEffect(() => {
     const loadFavorites = async () => {
       try {
-        // Get user's favorite game IDs
         const favData = await favoritesAPI.getAll();
         const favoriteIds = favData.gameIds || [];
         
@@ -19,11 +18,7 @@ export function FavoritesPage({ onLogout, currentUser }) {
           setLoading(false);
           return;
         }
-
-        // Fetch all games
         const allGames = await gamesAPI.getAll();
-
-        // Filter to only favorited games
         const favGames = allGames.filter((game) => favoriteIds.includes(game.id));
         setFavoriteGames(favGames);
         setLoading(false);
@@ -34,8 +29,6 @@ export function FavoritesPage({ onLogout, currentUser }) {
     };
 
     loadFavorites();
-
-    // Refresh favorites every 2 seconds to catch changes
     const interval = setInterval(loadFavorites, 2000);
 
     return () => {

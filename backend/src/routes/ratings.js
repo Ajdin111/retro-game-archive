@@ -2,8 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { db } = require('../config/firebase');
 const { verifyToken } = require('../middleware/auth');
-
-// Get ratings for a game
 router.get('/game/:gameId', async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -25,8 +23,6 @@ router.get('/game/:gameId', async (req, res) => {
       id: doc.id,
       ...doc.data()
     }));
-    
-    // Calculate average
     const sum = ratings.reduce((acc, rating) => acc + rating.rating, 0);
     const averageRating = sum / ratings.length;
     
@@ -40,8 +36,6 @@ router.get('/game/:gameId', async (req, res) => {
     res.status(500).json({ error: 'Failed to get ratings' });
   }
 });
-
-// Get user's rating for a game
 router.get('/game/:gameId/user', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -69,8 +63,6 @@ router.get('/game/:gameId/user', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to get user rating' });
   }
 });
-
-// Add or update rating
 router.post('/game/:gameId', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -127,8 +119,6 @@ router.post('/game/:gameId', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to save rating' });
   }
 });
-
-// Delete rating
 router.delete('/game/:gameId', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;

@@ -2,8 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { db } = require('../config/firebase');
 const { verifyToken } = require('../middleware/auth');
-
-// Get user's favorites
 router.get('/', verifyToken, async (req, res) => {
   try {
     const favDoc = await db.collection('favorites').doc(req.user.uid).get();
@@ -18,8 +16,6 @@ router.get('/', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch favorites' });
   }
 });
-
-// Add game to favorites
 router.post('/:gameId', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -31,8 +27,6 @@ router.post('/:gameId', verifyToken, async (req, res) => {
     if (favDoc.exists) {
       gameIds = favDoc.data().gameIds || [];
     }
-    
-    // Add if not already in favorites
     if (!gameIds.includes(gameId)) {
       gameIds.push(gameId);
       await favRef.set({ gameIds });
@@ -44,8 +38,6 @@ router.post('/:gameId', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to add favorite' });
   }
 });
-
-// Remove game from favorites
 router.delete('/:gameId', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -68,8 +60,6 @@ router.delete('/:gameId', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to remove favorite' });
   }
 });
-
-// Toggle favorite
 router.post('/:gameId/toggle', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -81,8 +71,6 @@ router.post('/:gameId/toggle', verifyToken, async (req, res) => {
     if (favDoc.exists) {
       gameIds = favDoc.data().gameIds || [];
     }
-    
-    // Toggle
     if (gameIds.includes(gameId)) {
       gameIds = gameIds.filter(id => id !== gameId);
     } else {

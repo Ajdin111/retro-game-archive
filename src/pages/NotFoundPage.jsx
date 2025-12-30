@@ -10,7 +10,6 @@ export function NotFoundPage() {
   const [gameOver, setGameOver] = useState(false);
 
   useEffect(() => {
-    // Easter egg: Click to increase score
     const handleClick = () => {
       if (!gameOver) {
         setScore(prev => prev + 100);
@@ -35,10 +34,10 @@ export function NotFoundPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0f] relative overflow-hidden">
-      {/* Animated Grid Background */}
+      
       <div className="absolute inset-0 retro-grid opacity-20" />
       
-      {/* Floating Pixels */}
+      
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
           <motion.div
@@ -63,7 +62,7 @@ export function NotFoundPage() {
 
       <div className="relative z-10 flex items-center justify-center min-h-screen px-4 py-16">
         <div className="max-w-4xl w-full">
-          {/* Retro Game HUD */}
+          
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -86,14 +85,14 @@ export function NotFoundPage() {
             </div>
           </motion.div>
 
-          {/* Main 404 Content */}
+          
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5 }}
             className="bg-[#1a1a2e] rounded-3xl p-12 border-4 border-[#b537f2] shadow-2xl text-center relative overflow-hidden"
           >
-            {/* Glitch Effect Background */}
+            
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0 bg-[#00f0ff]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 33%, 0 33%)' }} />
               <div className="absolute inset-0 bg-[#ff10f0]" style={{ clipPath: 'polygon(0 33%, 100% 33%, 100% 66%, 0 66%)' }} />
@@ -101,7 +100,7 @@ export function NotFoundPage() {
             </div>
 
             <div className="relative z-10">
-              {/* Animated 404 */}
+              
               <motion.div
                 animate={{
                   textShadow: [
@@ -118,7 +117,7 @@ export function NotFoundPage() {
                 </h1>
               </motion.div>
 
-              {/* Game Over Message */}
+              
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -138,7 +137,7 @@ export function NotFoundPage() {
                 </p>
               </motion.div>
 
-              {/* Funny Messages Carousel */}
+              
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -164,7 +163,7 @@ export function NotFoundPage() {
                 </motion.p>
               </motion.div>
 
-              {/* Konami Code Easter Egg */}
+              
               <div className="mb-8">
                 <p className="text-xs text-gray-600 mb-2">💡 Secret: Click anywhere to increase your score!</p>
                 {score >= 1000 && (
@@ -180,7 +179,7 @@ export function NotFoundPage() {
                 )}
               </div>
 
-              {/* Action Buttons */}
+              
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <motion.button
                   onClick={handleRespawn}
@@ -207,7 +206,7 @@ export function NotFoundPage() {
                 </motion.button>
               </div>
 
-              {/* Retro Continue Prompt */}
+              
               <motion.div
                 animate={{ opacity: [0.3, 1, 0.3] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
@@ -220,7 +219,7 @@ export function NotFoundPage() {
             </div>
           </motion.div>
 
-          {/* Retro Footer */}
+          
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -237,14 +236,14 @@ export function NotFoundPage() {
             </div>
           </motion.div>
 
-          {/* Hidden Easter Egg Counter */}
+          
           {score >= 3000 && (
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               className="fixed top-4 right-4 bg-[#39ff14] text-[#0a0a0f] px-6 py-3 rounded-xl font-bold text-xl z-50 border-4 border-[#0a0a0f]"
             >
-              🎉 GODLIKE! {score} POINTS!
+              🎉 MASTERS! {score} POINTS!
             </motion.div>
           )}
         </div>

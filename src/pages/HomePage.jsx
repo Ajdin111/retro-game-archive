@@ -13,17 +13,17 @@ function HomePage() {
       
       
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Static Background - No Animation */}
+        
         <div className="absolute inset-0">
           <div className="absolute inset-0 retro-grid opacity-20" />
           
-          {/* Static purple orb (top-left) */}
+          
           <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#b537f2] rounded-full blur-[150px] opacity-20" />
           
-          {/* Static cyan orb (bottom-right) */}
+          
           <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#00f0ff] rounded-full blur-[150px] opacity-20" />
 
-          {/* Static pink pixels scattered around */}
+          
           <div className="absolute top-[10%] left-[20%] w-2 h-2 bg-[#ff10f0] rounded-sm opacity-70" />
           <div className="absolute top-[25%] right-[15%] w-2 h-2 bg-[#ff10f0] rounded-sm opacity-50" />
           <div className="absolute top-[40%] left-[30%] w-2 h-2 bg-[#ff10f0] rounded-sm opacity-60" />
@@ -34,7 +34,7 @@ function HomePage() {
           <div className="absolute bottom-[15%] right-[35%] w-2 h-2 bg-[#ff10f0] rounded-sm opacity-60" />
         </div>
 
-        {/* Hero Content */}
+        
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-6">
             <div className="w-20 h-20 bg-[#b537f2] rounded-2xl mx-auto mb-6 neon-glow-purple flex items-center justify-center">
@@ -75,7 +75,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Features Section */}
+      
       <section className="relative py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-center mb-16 bg-gradient-to-r from-[#00f0ff] to-[#b537f2] bg-clip-text text-transparent">
@@ -83,7 +83,7 @@ function HomePage() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
+            
             <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#b537f2]/20 hover:border-[#b537f2]/60 hover:shadow-xl hover:shadow-[#b537f2]/20 transition-all duration-300">
               <div className="text-4xl mb-4">🎮</div>
               <h3 className="mb-3 text-[#b537f2]">Browse Classic Games</h3>
@@ -93,7 +93,7 @@ function HomePage() {
               </p>
             </div>
 
-            {/* Feature 2 */}
+            
             <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#ff10f0]/20 hover:border-[#ff10f0]/60 hover:shadow-xl hover:shadow-[#ff10f0]/20 transition-all duration-300">
               <div className="text-4xl mb-4">❤️</div>
               <h3 className="mb-3 text-[#ff10f0]">Save Your Favorites</h3>
@@ -103,7 +103,7 @@ function HomePage() {
               </p>
             </div>
 
-            {/* Feature 3 */}
+            
             <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#00f0ff]/20 hover:border-[#00f0ff]/60 hover:shadow-xl hover:shadow-[#00f0ff]/20 transition-all duration-300">
               <div className="text-4xl mb-4">⭐</div>
               <h3 className="mb-3 text-[#00f0ff]">Discover History</h3>
@@ -116,7 +116,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      
       <section className="relative py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <div className="bg-gradient-to-r from-[#b537f2]/20 to-[#00f0ff]/20 rounded-3xl p-12 border border-[#b537f2]/30 backdrop-blur-sm">
@@ -135,7 +135,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
+      
       <footer className="relative border-t border-[#b537f2]/20 py-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">

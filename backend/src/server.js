@@ -9,16 +9,12 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
-
-// Import routes
 const authRoutes = require('./routes/auth');
 const gamesRoutes = require('./routes/games');
 const favoritesRoutes = require('./routes/favorites');
 const usersRoutes = require('./routes/users');
 const ratingsRoutes = require('./routes/ratings');
 const commentsRoutes = require('./routes/comments'); // NEW
-
-// Use routes
 app.use('/api/auth', authRoutes);
 app.use('/api/games', gamesRoutes);
 app.use('/api/favorites', favoritesRoutes);

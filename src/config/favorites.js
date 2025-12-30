@@ -1,7 +1,5 @@
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from './firebase';
-
-// Get user's favorites
 export async function getUserFavorites(userId) {
   try {
     const favDoc = await getDoc(doc(db, 'favorites', userId));
@@ -14,8 +12,6 @@ export async function getUserFavorites(userId) {
     return [];
   }
 }
-
-// Add game to favorites
 export async function addFavorite(userId, gameId) {
   try {
     const favRef = doc(db, 'favorites', userId);
@@ -39,8 +35,6 @@ export async function addFavorite(userId, gameId) {
     return { success: false, error: error.message };
   }
 }
-
-// Remove game from favorites
 export async function removeFavorite(userId, gameId) {
   try {
     const favRef = doc(db, 'favorites', userId);
@@ -58,8 +52,6 @@ export async function removeFavorite(userId, gameId) {
     return { success: false, error: error.message };
   }
 }
-
-// Toggle favorite
 export async function toggleFavorite(userId, gameId) {
   try {
     const favorites = await getUserFavorites(userId);

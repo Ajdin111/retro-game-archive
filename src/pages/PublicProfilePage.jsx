@@ -13,18 +13,14 @@ export function PublicProfilePage({ onLogout, currentUser }) {
   useEffect(() => {
     const loadUserProfile = async () => {
       try {
-        // Get user data
         const userData = await usersAPI.getUserById(userId);
+        console.log('User data received:', userData); // Debug
         setUser(userData);
-
-        // Get user's favorites
         const favData = await usersAPI.getUserFavorites(userId);
         const favoriteIds = favData.gameIds || [];
 
         if (favoriteIds.length > 0) {
-          // Fetch all games
           const allGames = await gamesAPI.getAll();
-          // Filter to user's favorites
           const favGames = allGames.filter((game) => favoriteIds.includes(game.id));
           setFavoriteGames(favGames);
         }
@@ -40,6 +36,7 @@ export function PublicProfilePage({ onLogout, currentUser }) {
   }, [userId]);
 
   const getInitials = (username) => {
+    if (!username) return '??';
     return username
       .split(' ')
       .map((n) => n[0])
@@ -55,6 +52,10 @@ export function PublicProfilePage({ onLogout, currentUser }) {
       month: 'long',
       day: 'numeric'
     });
+  };
+  const safeNumber = (value) => {
+    const num = Number(value);
+    return isNaN(num) ? 0 : num;
   };
 
   if (loading) {
@@ -92,27 +93,35 @@ export function PublicProfilePage({ onLogout, currentUser }) {
   }
 
   const isOwnProfile = currentUser?.uid === userId;
+  const favCount = safeNumber(user.favoritesCount);
+  const ratCount = safeNumber(user.ratingsCount);
+  const totalActivity = favCount + ratCount;
 
   return (
     <div className="min-h-screen bg-[#0a0a0f]">
       <Navbar onLogout={onLogout} currentUser={currentUser} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Profile Header */}
+        
         <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#b537f2]/20 shadow-2xl mb-8">
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            {/* Avatar */}
+            
             <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#b537f2] to-[#00f0ff] flex items-center justify-center neon-glow-purple">
               <span className="text-4xl text-white font-bold">
                 {getInitials(user.username)}
               </span>
             </div>
 
-            {/* User Info */}
+            
             <div className="flex-1 text-center sm:text-left">
               <div className="flex items-center gap-3 justify-center sm:justify-start mb-2">
-                <h1 className="text-white">{user.username}</h1>
-                {user.role === 'admin' && (
+                <h1 className="text-white text-3xl font-bold">{user.username}</h1>
+                {user.role === 'superadmin' && (
+                  <span className="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-sm border border-yellow-500/30">
+                    👑 Superadmin
+                  </span>
+                )}
+                {user.role === 'admin' && user.role !== 'superadmin' && (
                   <span className="px-3 py-1 bg-[#ff10f0]/20 text-[#ff10f0] rounded-full text-sm border border-[#ff10f0]/30">
                     🛡️ Admin
                   </span>
@@ -131,30 +140,30 @@ export function PublicProfilePage({ onLogout, currentUser }) {
                 </div>
               )}
 
-              {/* Stats */}
+              
               <div className="flex gap-6 justify-center sm:justify-start">
                 <div className="text-center">
                   <div className="text-2xl text-[#ff10f0] font-bold">
-                    {user.favoritesCount}
+                    {favCount}
                   </div>
                   <div className="text-gray-400 text-sm">Favorites</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl text-[#00f0ff] font-bold">
-                    {user.ratingsCount}
+                    {ratCount}
                   </div>
                   <div className="text-gray-400 text-sm">Ratings</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl text-[#39ff14] font-bold">
-                    {user.favoritesCount + user.ratingsCount}
+                    {totalActivity}
                   </div>
                   <div className="text-gray-400 text-sm">Total Activity</div>
                 </div>
               </div>
             </div>
 
-            {/* Actions */}
+            
             {isOwnProfile && (
               <Link
                 to="/profile"
@@ -166,9 +175,9 @@ export function PublicProfilePage({ onLogout, currentUser }) {
           </div>
         </div>
 
-        {/* Favorite Games */}
+        
         <div>
-          <h2 className="mb-6 flex items-center gap-3">
+          <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
             <span className="text-3xl">❤️</span>
             <span className="bg-gradient-to-r from-[#ff10f0] to-[#b537f2] bg-clip-text text-transparent">
               {isOwnProfile ? 'Your' : `${user.username}'s`} Favorite Games

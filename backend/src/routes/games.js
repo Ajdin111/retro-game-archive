@@ -2,8 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { db } = require('../config/firebase');
 const { verifyToken, verifyAdmin } = require('../middleware/auth');
-
-// Get all games (public)
 router.get('/', async (req, res) => {
   try {
     const gamesSnapshot = await db.collection('games').get();
@@ -18,8 +16,6 @@ router.get('/', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch games' });
   }
 });
-
-// Get single game (public)
 router.get('/:id', async (req, res) => {
   try {
     const gameDoc = await db.collection('games').doc(req.params.id).get();
@@ -34,13 +30,9 @@ router.get('/:id', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch game' });
   }
 });
-
-// Add new game (admin only)
 router.post('/', verifyToken, verifyAdmin, async (req, res) => {
   try {
     const { title, year, genre, description, imageUrl } = req.body;
-
-    // Validation
     if (!title || !year || !genre || !description || !imageUrl) {
       return res.status(400).json({ error: 'All fields are required' });
     }
@@ -66,8 +58,6 @@ router.post('/', verifyToken, verifyAdmin, async (req, res) => {
     res.status(500).json({ error: 'Failed to add game' });
   }
 });
-
-// Update game (admin only)
 router.put('/:id', verifyToken, verifyAdmin, async (req, res) => {
   try {
     const { title, year, genre, description, imageUrl } = req.body;
@@ -93,8 +83,6 @@ router.put('/:id', verifyToken, verifyAdmin, async (req, res) => {
     res.status(500).json({ error: 'Failed to update game' });
   }
 });
-
-// Delete game (admin only)
 router.delete('/:id', verifyToken, verifyAdmin, async (req, res) => {
   try {
     await db.collection('games').doc(req.params.id).delete();

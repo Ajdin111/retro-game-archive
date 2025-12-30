@@ -11,7 +11,6 @@ function StarRating({ rating = 0, onRate, readonly = false, size = 'medium' }) {
 
   const handleClick = (star) => {
     if (!readonly && onRate) {
-      // If clicking the same star that's already rated, remove the rating
       if (star === rating) {
         onRate(0); // Pass 0 to indicate removal
       } else {

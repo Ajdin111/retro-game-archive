@@ -7,7 +7,6 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Retro neon colors from your design
         'neon-purple': '#b537f2',
         'neon-cyan': '#00f0ff',
         'neon-pink': '#ff10f0',

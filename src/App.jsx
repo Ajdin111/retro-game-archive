@@ -39,11 +39,8 @@ function App() {
   };
 
   const handleLogout = () => {
-    // Clear localStorage
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
-    
-    // Reset state immediately
     setIsAuthenticated(false);
     setCurrentUser(null);
   };

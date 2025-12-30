@@ -15,10 +15,10 @@ export function GamesPage({ onLogout, currentUser }) {
   useEffect(() => {
     const fetchGamesWithRatings = async () => {
       try {
-        // Fetch all games
+        
         const gamesData = await gamesAPI.getAll();
         
-        // Fetch ratings for each game
+        
         const gamesWithRatings = await Promise.all(
           gamesData.map(async (game) => {
             try {
@@ -50,23 +50,23 @@ export function GamesPage({ onLogout, currentUser }) {
     fetchGamesWithRatings();
   }, []);
 
-  // Apply filters, search, and sorting
+  
   useEffect(() => {
     let result = [...games];
 
-    // Apply search filter
+    
     if (searchTerm) {
       result = result.filter(game =>
         game.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
-    // Apply genre filter
+    
     if (selectedGenre !== 'all') {
       result = result.filter(game => game.genre === selectedGenre);
     }
 
-    // Apply sorting
+    
     result.sort((a, b) => {
       switch (sortBy) {
         case 'name-asc':
@@ -80,10 +80,10 @@ export function GamesPage({ onLogout, currentUser }) {
         case 'genre-asc':
           return a.genre.localeCompare(b.genre);
         case 'rating-desc':
-          // Highest rating first
+          
           return (b.averageRating || 0) - (a.averageRating || 0);
         case 'rating-asc':
-          // Lowest rating first (but 0 ratings go to end)
+          
           if (a.totalRatings === 0 && b.totalRatings === 0) return 0;
           if (a.totalRatings === 0) return 1;
           if (b.totalRatings === 0) return -1;
@@ -96,7 +96,7 @@ export function GamesPage({ onLogout, currentUser }) {
     setFilteredGames(result);
   }, [games, searchTerm, selectedGenre, sortBy]);
 
-  // Rest of your component code stays the same...
+  
   const genres = ['all', ...new Set(games.map(game => game.genre))].sort();
 
   const clearFilters = () => {
@@ -111,7 +111,7 @@ export function GamesPage({ onLogout, currentUser }) {
     <div className="min-h-screen bg-[#0a0a0f]">
       <Navbar onLogout={onLogout} currentUser={currentUser} />
       
-      {/* Hero Section */}
+      
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 retro-grid opacity-20" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
@@ -125,11 +125,11 @@ export function GamesPage({ onLogout, currentUser }) {
         </div>
       </div>
 
-      {/* Search, Filter & Sort Controls */}
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         <div className="bg-[#1a1a2e] rounded-2xl p-6 border border-[#b537f2]/20">
           
-          {/* Search Bar */}
+          
           <div className="mb-4">
             <label htmlFor="search" className="block text-gray-300 mb-2 text-sm">
               🔍 Search Games
@@ -154,10 +154,10 @@ export function GamesPage({ onLogout, currentUser }) {
             </div>
           </div>
 
-          {/* Filter & Sort Row */}
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             
-            {/* Genre Filter */}
+           
             <div>
               <label htmlFor="genre" className="block text-gray-300 mb-2 text-sm">
                 🎮 Genre
@@ -175,7 +175,7 @@ export function GamesPage({ onLogout, currentUser }) {
               </select>
             </div>
 
-            {/* Sort */}
+            
             <div>
               <label htmlFor="sort" className="block text-gray-300 mb-2 text-sm">
                 ⬆️ Sort By
@@ -196,7 +196,7 @@ export function GamesPage({ onLogout, currentUser }) {
               </select>
             </div>
 
-            {/* Clear Filters Button */}
+            
             <div>
               <label className="block text-gray-300 mb-2 text-sm opacity-0">Clear</label>
               <button
@@ -214,7 +214,7 @@ export function GamesPage({ onLogout, currentUser }) {
             </div>
           </div>
 
-          {/* Results Count */}
+         
           <div className="mt-4 pt-4 border-t border-[#b537f2]/20">
             <p className="text-gray-400 text-sm">
               {loading ? (
@@ -236,7 +236,7 @@ export function GamesPage({ onLogout, currentUser }) {
         </div>
       </div>
 
-      {/* Games Grid */}
+     
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         {loading ? (
           <div className="flex justify-center items-center py-20">

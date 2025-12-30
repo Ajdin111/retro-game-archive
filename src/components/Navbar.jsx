@@ -1,16 +1,18 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Gamepad2, Heart, User, LogOut, Shield, Users } from 'lucide-react';
+import { Gamepad2, Heart, User, LogOut, Shield, Users, Crown } from 'lucide-react';
 
 function Navbar({ onLogout, currentUser }) {
   const location = useLocation();
 
   const isActive = (path) => location.pathname === path;
+  const isAdminOrSuperAdmin = currentUser?.role === 'admin' || currentUser?.role === 'superadmin';
+  const isSuperAdmin = currentUser?.role === 'superadmin';
 
   return (
     <nav className="bg-[#1a1a2e]/95 backdrop-blur-sm border-b border-[#b537f2]/20 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          
           <Link to="/games" className="flex items-center gap-2 group">
             <span className="text-2xl">🎮</span>
             <span className="hidden sm:block text-[#b537f2] group-hover:text-[#00f0ff] transition-colors duration-300 font-orbitron">
@@ -18,7 +20,7 @@ function Navbar({ onLogout, currentUser }) {
             </span>
           </Link>
 
-          {/* Navigation Links */}
+          
           <div className="flex items-center gap-6">
             <Link
               to="/games"
@@ -44,8 +46,6 @@ function Navbar({ onLogout, currentUser }) {
               <span className="hidden sm:inline">Community</span>
             </Link>
 
-            
-
             <Link
               to="/favorites"
               className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
@@ -70,20 +70,26 @@ function Navbar({ onLogout, currentUser }) {
               <span className="hidden sm:inline">Profile</span>
             </Link>
 
-            {/* Show Admin link only if user is admin */}
-            {currentUser?.role === 'admin' && (
-            <Link
+            
+            {isAdminOrSuperAdmin && (
+              <Link
                 to="/admin"
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
-                    isActive('/admin')
+                  isActive('/admin')
                     ? 'bg-[#ff10f0]/20 text-[#ff10f0] neon-glow-pink'
                     : 'text-gray-300 hover:text-[#ff10f0] hover:bg-[#ff10f0]/10'
                 }`}
-            >
-    <Shield className="w-4 h-4" />
-    <span className="hidden sm:inline">Admin</span>
-  </Link>
-)}      
+              >
+                {isSuperAdmin ? (
+                  <Crown className="w-4 h-4" />
+                ) : (
+                  <Shield className="w-4 h-4" />
+                )}
+                <span className="hidden sm:inline">
+                  {isSuperAdmin ? 'Superadmin' : 'Admin'}
+                </span>
+              </Link>
+            )}
 
             <button
               onClick={onLogout}

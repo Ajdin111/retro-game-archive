@@ -23,8 +23,6 @@ export function CommentsSection({ gameId, currentUser }) {
 
   useEffect(() => {
     loadComments();
-
-    // Auto-refresh comments every 10 seconds
     const interval = setInterval(loadComments, 10000);
     return () => clearInterval(interval);
   }, [gameId]);
@@ -47,14 +45,10 @@ export function CommentsSection({ gameId, currentUser }) {
 
     try {
       const addedComment = await commentsAPI.addComment(gameId, newComment);
-      
-      // Add the new comment to the list immediately (optimistic update)
       setComments([addedComment, ...comments]);
       
       setNewComment('');
       setError('');
-      
-      // Reload comments to ensure consistency
       setTimeout(() => {
         loadComments();
       }, 500);
@@ -73,11 +67,7 @@ export function CommentsSection({ gameId, currentUser }) {
 
     try {
       await commentsAPI.deleteComment(commentId);
-      
-      // Remove comment from list immediately
       setComments(comments.filter(c => c.id !== commentId));
-      
-      // Reload to ensure consistency
       setTimeout(() => {
         loadComments();
       }, 500);
@@ -119,7 +109,7 @@ export function CommentsSection({ gameId, currentUser }) {
 
   return (
     <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#00f0ff]/20 shadow-2xl">
-      {/* Header */}
+      
       <div className="flex items-center gap-3 mb-6">
         <MessageSquare className="w-6 h-6 text-[#00f0ff]" />
         <h2 className="text-2xl font-bold text-[#00f0ff] neon-text-cyan">
@@ -127,7 +117,7 @@ export function CommentsSection({ gameId, currentUser }) {
         </h2>
       </div>
 
-      {/* Comment Form */}
+      
       <form onSubmit={handleSubmitComment} className="mb-8">
         <div className="relative">
           <textarea
@@ -173,7 +163,7 @@ export function CommentsSection({ gameId, currentUser }) {
         )}
       </form>
 
-      {/* Comments List */}
+      
       {loading ? (
         <div className="flex justify-center py-12">
           <div className="text-center">
@@ -201,7 +191,7 @@ export function CommentsSection({ gameId, currentUser }) {
                          hover:border-[#b537f2]/40 transition-all duration-300"
               >
                 <div className="flex gap-4">
-                  {/* User Avatar */}
+                  
                   <div className="flex-shrink-0">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#b537f2] to-[#00f0ff] 
                                   flex items-center justify-center shadow-lg">
@@ -211,7 +201,7 @@ export function CommentsSection({ gameId, currentUser }) {
                     </div>
                   </div>
 
-                  {/* Comment Content */}
+                  
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
@@ -223,7 +213,7 @@ export function CommentsSection({ gameId, currentUser }) {
                         </p>
                       </div>
 
-                      {/* Delete button (only for own comments or admin) */}
+                      
                       {(currentUser?.uid === comment.userId || currentUser?.role === 'admin') && (
                         <motion.button
                           onClick={() => handleDeleteComment(comment.id)}

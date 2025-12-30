@@ -2,8 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { db } = require('../config/firebase');
 const { verifyToken } = require('../middleware/auth');
-
-// Get all comments for a game
 router.get('/game/:gameId', async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -16,8 +14,6 @@ router.get('/game/:gameId', async (req, res) => {
     const comments = [];
     for (const doc of commentsSnapshot.docs) {
       const commentData = doc.data();
-      
-      // Get user data for each comment
       const userDoc = await db.collection('users').doc(commentData.userId).get();
       const userData = userDoc.exists ? userDoc.data() : null;
 
@@ -31,8 +27,6 @@ router.get('/game/:gameId', async (req, res) => {
         } : null
       });
     }
-
-    // Sort by createdAt in JavaScript instead of Firestore (no index needed)
     comments.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     res.json(comments);
@@ -41,8 +35,6 @@ router.get('/game/:gameId', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch comments' });
   }
 });
-
-// Add a comment to a game
 router.post('/game/:gameId', verifyToken, async (req, res) => {
   try {
     const { gameId } = req.params;
@@ -56,14 +48,10 @@ router.post('/game/:gameId', verifyToken, async (req, res) => {
     if (text.length > 500) {
       return res.status(400).json({ error: 'Comment must be 500 characters or less' });
     }
-
-    // Check if game exists
     const gameDoc = await db.collection('games').doc(gameId).get();
     if (!gameDoc.exists) {
       return res.status(404).json({ error: 'Game not found' });
     }
-
-    // Get user data
     const userDoc = await db.collection('users').doc(userId).get();
     if (!userDoc.exists) {
       return res.status(404).json({ error: 'User not found' });
@@ -94,8 +82,6 @@ router.post('/game/:gameId', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to add comment' });
   }
 });
-
-// Delete a comment
 router.delete('/:commentId', verifyToken, async (req, res) => {
   try {
     const { commentId } = req.params;
@@ -108,8 +94,6 @@ router.delete('/:commentId', verifyToken, async (req, res) => {
     }
 
     const commentData = commentDoc.data();
-
-    // Only allow user to delete their own comments (or admin)
     const userDoc = await db.collection('users').doc(userId).get();
     const isAdmin = userDoc.exists && userDoc.data().role === 'admin';
 

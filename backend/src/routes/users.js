@@ -1,9 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { db, auth } = require('../config/firebase');
-const { verifyToken, verifyAdmin } = require('../middleware/auth');
-
-// Get user profile
+const { verifyToken, verifyAdmin, verifySuperAdmin } = require('../middleware/auth');
 router.get('/profile', verifyToken, async (req, res) => {
   try {
     const userDoc = await db.collection('users').doc(req.user.uid).get();
@@ -11,8 +9,6 @@ router.get('/profile', verifyToken, async (req, res) => {
     if (!userDoc.exists) {
       return res.status(404).json({ error: 'User not found' });
     }
-    
-    // Get favorites count
     const favDoc = await db.collection('favorites').doc(req.user.uid).get();
     const favoritesCount = favDoc.exists ? (favDoc.data().gameIds || []).length : 0;
     
@@ -25,8 +21,6 @@ router.get('/profile', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to get profile' });
   }
 });
-
-// Update user profile
 router.put('/profile', verifyToken, async (req, res) => {
   try {
     const { username } = req.body;
@@ -46,43 +40,27 @@ router.put('/profile', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to update profile' });
   }
 });
-
-// Delete user account
 router.delete('/account', verifyToken, async (req, res) => {
   try {
     const userId = req.user.uid;
-    
-    // Delete user's data from all collections
     const batch = db.batch();
-    
-    // 1. Delete user document
     const userRef = db.collection('users').doc(userId);
     batch.delete(userRef);
-    
-    // 2. Delete user's favorites
     const favoritesRef = db.collection('favorites').doc(userId);
     batch.delete(favoritesRef);
-    
-    // 3. Delete user's ratings
     const ratingsSnapshot = await db.collection('ratings')
       .where('userId', '==', userId)
       .get();
     ratingsSnapshot.forEach(doc => {
       batch.delete(doc.ref);
     });
-    
-    // 4. Delete user's comments
     const commentsSnapshot = await db.collection('comments')
       .where('userId', '==', userId)
       .get();
     commentsSnapshot.forEach(doc => {
       batch.delete(doc.ref);
     });
-    
-    // Commit all deletions
     await batch.commit();
-    
-    // 5. Delete user from Firebase Auth
     await auth.deleteUser(userId);
     
     res.json({ 
@@ -94,8 +72,6 @@ router.delete('/account', verifyToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to delete account' });
   }
 });
-
-// Get all users (admin only)
 router.get('/', verifyToken, verifyAdmin, async (req, res) => {
   try {
     const usersSnapshot = await db.collection('users').get();
@@ -110,8 +86,55 @@ router.get('/', verifyToken, verifyAdmin, async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch users' });
   }
 });
-
-// Make user admin (admin only)
+router.put('/:uid/promote-admin', verifyToken, verifySuperAdmin, async (req, res) => {
+  try {
+    const { uid } = req.params;
+    const userDoc = await db.collection('users').doc(uid).get();
+    if (!userDoc.exists) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const userData = userDoc.data();
+    if (userData.role === 'superadmin') {
+      return res.status(400).json({ error: 'Cannot modify superadmin role' });
+    }
+    await db.collection('users').doc(uid).update({
+      role: 'admin',
+      updatedAt: new Date().toISOString()
+    });
+    
+    res.json({ message: 'User promoted to admin successfully' });
+  } catch (error) {
+    console.error('Promote admin error:', error);
+    res.status(500).json({ error: 'Failed to promote user' });
+  }
+});
+router.put('/:uid/demote-admin', verifyToken, verifySuperAdmin, async (req, res) => {
+  try {
+    const { uid } = req.params;
+    const userDoc = await db.collection('users').doc(uid).get();
+    if (!userDoc.exists) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const userData = userDoc.data();
+    if (userData.role === 'superadmin') {
+      return res.status(400).json({ error: 'Cannot modify superadmin role' });
+    }
+    if (uid === req.user.uid) {
+      return res.status(400).json({ error: 'Cannot demote yourself' });
+    }
+    await db.collection('users').doc(uid).update({
+      role: 'user',
+      updatedAt: new Date().toISOString()
+    });
+    
+    res.json({ message: 'Admin demoted to user successfully' });
+  } catch (error) {
+    console.error('Demote admin error:', error);
+    res.status(500).json({ error: 'Failed to demote user' });
+  }
+});
 router.put('/:uid/make-admin', verifyToken, verifyAdmin, async (req, res) => {
   try {
     await db.collection('users').doc(req.params.uid).update({
@@ -124,13 +147,9 @@ router.put('/:uid/make-admin', verifyToken, verifyAdmin, async (req, res) => {
     res.status(500).json({ error: 'Failed to update user role' });
   }
 });
-
-// Get public user profile by ID
 router.get('/:uid', async (req, res) => {
   try {
     const { uid } = req.params;
-    
-    // Get user data
     const userDoc = await db.collection('users').doc(uid).get();
     
     if (!userDoc.exists) {
@@ -138,13 +157,9 @@ router.get('/:uid', async (req, res) => {
     }
     
     const userData = userDoc.data();
-    
-    // Get user's favorites count
     const favoritesDoc = await db.collection('favorites').doc(uid).get();
     const favoritesCount = favoritesDoc.exists ? 
       (favoritesDoc.data().gameIds || []).length : 0;
-    
-    // Return public profile info
     res.json({
       uid: userData.uid,
       username: userData.username,
@@ -157,8 +172,6 @@ router.get('/:uid', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch user profile' });
   }
 });
-
-// Get user's favorite games
 router.get('/:uid/favorites', async (req, res) => {
   try {
     const { uid } = req.params;
@@ -175,8 +188,6 @@ router.get('/:uid/favorites', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch favorites' });
   }
 });
-
-// Get public leaderboard
 router.get('/public/leaderboard', async (req, res) => {
   try {
     const usersSnapshot = await db.collection('users').get();
@@ -184,31 +195,28 @@ router.get('/public/leaderboard', async (req, res) => {
 
     for (const userDoc of usersSnapshot.docs) {
       const userData = userDoc.data();
-      
-      // Get favorites count
       const favDoc = await db.collection('favorites').doc(userDoc.id).get();
       const favoritesCount = favDoc.exists ? (favDoc.data().gameIds || []).length : 0;
-      
-      // Get ratings count
       const ratingsSnapshot = await db.collection('ratings')
         .where('userId', '==', userDoc.id)
         .get();
-      const ratingsCount = ratingsSnapshot.size;
+      const ratingsCount = ratingsSnapshot.size || 0;
+      const fav = Number(favoritesCount) || 0;
+      const rat = Number(ratingsCount) || 0;
+      const total = fav + rat;
       
       leaderboard.push({
         uid: userData.uid,
         username: userData.username,
         role: userData.role,
-        favoritesCount,
-        ratingsCount,
-        totalActivity: favoritesCount + ratingsCount
+        favoritesCount: fav,
+        ratingsCount: rat,
+        totalActivity: total
       });
     }
-    
-    // Sort by total activity
     leaderboard.sort((a, b) => b.totalActivity - a.totalActivity);
     
-    res.json(leaderboard);
+    res.json({ leaderboard });
   } catch (error) {
     console.error('Get leaderboard error:', error);
     res.status(500).json({ error: 'Failed to fetch leaderboard' });

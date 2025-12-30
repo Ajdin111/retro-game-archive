@@ -16,8 +16,6 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
-
-// ============ Authentication ============
 export const authAPI = {
   register: async (username, email, password) => {
     const response = await api.post('/auth/register', { username, email, password });
@@ -34,8 +32,6 @@ export const authAPI = {
     return response.data;
   }
 };
-
-// ============ Games ============
 export const gamesAPI = {
   getAll: async () => {
     const response = await api.get('/games');
@@ -62,8 +58,6 @@ export const gamesAPI = {
     return response.data;
   }
 };
-
-// ============ Favorites ============
 export const favoritesAPI = {
   getAll: async () => {
     const response = await api.get('/favorites');
@@ -85,8 +79,6 @@ export const favoritesAPI = {
     return response.data;
   }
 };
-
-// ============ Users ============
 export const usersAPI = {
   getProfile: async () => {
     const response = await api.get('/users/profile');
@@ -113,6 +105,16 @@ export const usersAPI = {
     return response.data;
   },
 
+  promoteAdmin: async (uid) => {
+    const response = await api.put(`/users/${uid}/promote-admin`);
+    return response.data;
+  },
+
+  demoteAdmin: async (uid) => {
+    const response = await api.put(`/users/${uid}/demote-admin`);
+    return response.data;
+  },
+
   getUserById: async (uid) => {
     const response = await api.get(`/users/${uid}`);
     return response.data;
@@ -128,8 +130,6 @@ export const usersAPI = {
     return response.data;
   }
 };
-
-// ============ Ratings ============
 export const ratingsAPI = {
   getGameRatings: async (gameId) => {
     const response = await api.get(`/ratings/game/${gameId}`);
@@ -151,8 +151,6 @@ export const ratingsAPI = {
     return response.data;
   }
 };
-
-// ============ Comments ============
 export const commentsAPI = {
   getGameComments: async (gameId) => {
     const response = await api.get(`/comments/game/${gameId}`);

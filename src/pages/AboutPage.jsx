@@ -8,10 +8,10 @@ function AboutPage() {
       <PublicNavbar />
       
       <div className="relative overflow-hidden">
-        {/* Background effects */}
+        
         <div className="absolute inset-0 retro-grid opacity-10" />
         
-        {/* Header Section */}
+        
         <section className="relative py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
@@ -31,11 +31,11 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Main Content Sections */}
+        
         <section className="relative py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto space-y-20">
             
-            {/* Purpose Section */}
+            
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -81,7 +81,7 @@ function AboutPage() {
               </div>
             </motion.div>
 
-            {/* Why Retro Games Matter */}
+            
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -140,7 +140,7 @@ function AboutPage() {
               </div>
             </motion.div>
 
-            {/* How It Works */}
+            
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -199,7 +199,7 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* CTA Section */}
+        
         <section className="relative py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <motion.div

@@ -39,17 +39,10 @@ export function ProfilePage({ onLogout, currentUser }) {
 
     setIsDeleting(true);
     try {
-      // Delete account from backend
       await usersAPI.deleteAccount();
-      
-      // Clear localStorage
       localStorage.removeItem('token');
       localStorage.removeItem('currentUser');
-      
-      // Call onLogout to update App.jsx state
       onLogout();
-      
-      // Redirect to home page with a small delay to ensure state updates
       setTimeout(() => {
         navigate('/', { replace: true });
         window.location.reload(); // Force reload to clear any cached state
@@ -111,16 +104,16 @@ export function ProfilePage({ onLogout, currentUser }) {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-[#1a1a2e] rounded-3xl p-8 border border-[#b537f2]/20 shadow-2xl">
-          {/* Profile Header */}
+          
           <div className="flex flex-col sm:flex-row items-center gap-6 mb-8">
-            {/* Avatar */}
+            
             <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#b537f2] to-[#00f0ff] flex items-center justify-center neon-glow-purple">
               <span className="text-4xl text-white font-bold">
                 {userData.username ? getInitials(userData.username) : '??'}
               </span>
             </div>
 
-            {/* User Info */}
+            
             <div className="flex-1 text-center sm:text-left">
               <div className="flex items-center gap-3 justify-center sm:justify-start mb-2">
                 <h1 className="text-white">{userData.username}</h1>
@@ -142,7 +135,7 @@ export function ProfilePage({ onLogout, currentUser }) {
             </div>
           </div>
 
-          {/* Stats */}
+          
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
             <div className="bg-[#0a0a0f]/50 rounded-2xl p-6 border border-[#b537f2]/10">
               <div className="flex items-center gap-3 mb-2">
@@ -165,7 +158,7 @@ export function ProfilePage({ onLogout, currentUser }) {
             </div>
           </div>
 
-          {/* Actions */}
+          
           <div className="space-y-4">
             <button
               onClick={handleLogout}
@@ -174,7 +167,7 @@ export function ProfilePage({ onLogout, currentUser }) {
               Logout
             </button>
 
-            {/* Delete Account Button */}
+            
             <button
               onClick={() => setShowDeleteModal(true)}
               className="w-full px-6 py-4 bg-red-600/20 border border-red-500/30 rounded-2xl hover:bg-red-600/30 transition-all text-red-400 font-semibold flex items-center justify-center gap-2"
@@ -186,7 +179,7 @@ export function ProfilePage({ onLogout, currentUser }) {
         </div>
       </div>
 
-      {/* Delete Confirmation Modal */}
+      
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-[#1a1a2e] rounded-3xl p-8 max-w-md w-full border border-red-500/30 shadow-2xl">

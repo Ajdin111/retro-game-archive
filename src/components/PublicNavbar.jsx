@@ -10,7 +10,7 @@ function PublicNavbar() {
     <nav className="bg-[#1a1a2e]/95 backdrop-blur-sm border-b border-[#b537f2]/20 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          
           <Link to="/" className="flex items-center gap-2 group">
             <span className="text-2xl">🎮</span>
             <span className="hidden sm:block text-[#b537f2] group-hover:text-[#00f0ff] transition-colors duration-300 font-orbitron">
@@ -18,7 +18,7 @@ function PublicNavbar() {
             </span>
           </Link>
 
-          {/* Navigation Links */}
+          
           <div className="flex items-center gap-4">
             <Link
               to="/"

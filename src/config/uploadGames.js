@@ -1,7 +1,5 @@
 import { collection, doc, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
-
-// Your games data
 const games = [
   {
     id: '1',

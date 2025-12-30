@@ -9,8 +9,6 @@ const { verifyToken } = require('../middleware/auth');
 router.post('/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
-
-    // Validation
     if (!username || !email || !password) {
       return res.status(400).json({ error: 'All fields are required' });
     }
@@ -18,27 +16,18 @@ router.post('/register', async (req, res) => {
     if (password.length < 6) {
       return res.status(400).json({ error: 'Password must be at least 6 characters' });
     }
-
-    // Check if user already exists
     try {
       await auth.getUserByEmail(email);
       return res.status(400).json({ error: 'Email already registered' });
     } catch (error) {
-      // User doesn't exist, continue with registration
     }
-
-    // Hash password with bcrypt
     const bcrypt = require('bcryptjs');
     const hashedPassword = await bcrypt.hash(password, 10);
-
-    // Create user in Firebase Auth
     const userRecord = await auth.createUser({
       email,
       password,
       displayName: username
     });
-
-    // Create user document in Firestore
     const userData = {
       uid: userRecord.uid,
       username,
@@ -49,8 +38,6 @@ router.post('/register', async (req, res) => {
     };
 
     await db.collection('users').doc(userRecord.uid).set(userData);
-
-    // Create empty favorites document
     await db.collection('favorites').doc(userRecord.uid).set({
       gameIds: []
     });
@@ -72,19 +59,12 @@ router.post('/register', async (req, res) => {
     res.status(500).json({ error: 'Registration failed' });
   }
 });
-
-// Login user
-// Login
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-
-    // Validation
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
-
-    // Get user from Firebase Auth
     let userRecord;
     try {
       userRecord = await auth.getUserByEmail(email);
@@ -101,16 +81,12 @@ router.post('/login', async (req, res) => {
     }
 
     const userData = userDoc.data();
-
-    // Compare password with bcrypt
     const bcrypt = require('bcryptjs');
     const isPasswordValid = await bcrypt.compare(password, userData.password);
 
     if (!isPasswordValid) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
-
-    // Generate JWT token
     const token = jwt.sign(
       { 
         uid: userData.uid,
@@ -120,8 +96,6 @@ router.post('/login', async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
-
-    // Return user data and token
     res.json({
       token,
       user: {
@@ -137,7 +111,6 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ error: 'Login failed' });
   }
 });
-// Get current user (protected route)
 router.get('/me', verifyToken, async (req, res) => {
   try {
     const userDoc = await db.collection('users').doc(req.user.uid).get();

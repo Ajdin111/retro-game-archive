@@ -6,23 +6,16 @@ import {
 } from 'firebase/auth';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { auth, db } from './firebase';
-
-// Register new user
 export async function registerUser(email, password, username) {
   try {
-    // Create auth account
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
-
-    // Create user document in Firestore
     await setDoc(doc(db, 'users', user.uid), {
       uid: user.uid,
       username: username,
       email: email,
       createdAt: new Date().toISOString()
     });
-
-    // Create empty favorites document
     await setDoc(doc(db, 'favorites', user.uid), {
       gameIds: []
     });
@@ -33,8 +26,6 @@ export async function registerUser(email, password, username) {
     return { success: false, error: error.message };
   }
 }
-
-// Login user
 export async function loginUser(email, password) {
   try {
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -44,8 +35,6 @@ export async function loginUser(email, password) {
     return { success: false, error: error.message };
   }
 }
-
-// Logout user
 export async function logoutUser() {
   try {
     await signOut(auth);
@@ -55,8 +44,6 @@ export async function logoutUser() {
     return { success: false, error: error.message };
   }
 }
-
-// Get current user data from Firestore
 export async function getUserData(uid) {
   try {
     const userDoc = await getDoc(doc(db, 'users', uid));
@@ -69,8 +56,6 @@ export async function getUserData(uid) {
     return null;
   }
 }
-
-// Listen to auth state changes
 export function onAuthChange(callback) {
   return onAuthStateChanged(auth, callback);
 }

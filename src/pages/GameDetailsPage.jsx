@@ -80,16 +80,12 @@ export function GameDetailsPage({ onLogout, currentUser }) {
     setRatingLoading(true);
     try {
       if (rating === 0) {
-        // Remove rating
         await ratingsAPI.deleteRating(id);
         setUserRating(0);
       } else {
-        // Add/update rating
         await ratingsAPI.rateGame(id, rating);
         setUserRating(rating);
       }
-      
-      // Refresh ratings to update average
       const ratingsData = await ratingsAPI.getGameRatings(id);
       setRatings(ratingsData);
     } catch (error) {
@@ -98,8 +94,6 @@ export function GameDetailsPage({ onLogout, currentUser }) {
       setRatingLoading(false);
     }
   };
-  
-  // ADD THIS NEW FUNCTION
 
 
   if (loading) {
@@ -141,7 +135,7 @@ export function GameDetailsPage({ onLogout, currentUser }) {
 
         <div className="bg-[#0a0a0f] rounded-3xl overflow-hidden border border-[#b537f2]/30 shadow-2xl">
           <div className="grid md:grid-cols-2 gap-0">
-            {/* Left side - Image */}
+            
             <div className="relative h-[500px] md:h-auto overflow-hidden">
               <img
                 src={game.imageUrl}
@@ -151,7 +145,7 @@ export function GameDetailsPage({ onLogout, currentUser }) {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0f] opacity-50 md:opacity-100" />
             </div>
 
-            {/* Right side - Info */}
+            
             <div className="p-8 md:p-12 flex flex-col justify-center">
               <h1 className="mb-4 bg-gradient-to-r from-[#b537f2] to-[#00f0ff] bg-clip-text text-transparent">
                 {game.title}
@@ -238,7 +232,7 @@ export function GameDetailsPage({ onLogout, currentUser }) {
           </div>
         </div>
 
-        {/* NEW: Comments Section */}
+        
         <div className="mt-8">
           <CommentsSection gameId={id} currentUser={currentUser} />
         </div>
